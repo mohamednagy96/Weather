@@ -59,3 +59,7 @@
   src: url('/public/fonts/IBM/IBMPlexSansArabic-Medium.ttf');
   font-weight: 600;
 }
+
+body {
+  background-color: #0052d0 !important;
+}
