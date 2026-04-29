@@ -4,6 +4,12 @@ import { Container, Typography } from "@mui/material";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import CloudIcon from "@mui/icons-material/Cloud";
 import Button from "@mui/material/Button";
+import axios from "axios";
+import moment from "moment";
+import { useEffect, useState } from "react";
+// React
+import "moment/min/locales"; 
+moment.locale("ar");
 
 // Material UI Components
 const theme = createTheme({
@@ -12,6 +18,53 @@ const theme = createTheme({
   },
 });
 function App() {
+  const [temp, setTemp] = useState({
+    number: 0,
+    description: "",
+    min: 0,
+    max: 0,
+    city: "",
+    icon: "",
+  });
+  let cancelAxios = null;
+
+  const [dateAndTime, setDateAndTime] = useState("");
+
+  useEffect(() => {
+    setDateAndTime( moment().format("dddd, MMMM D, YYYY, h:mm:ss a"));
+    axios
+      .get(
+        "https://api.openweathermap.org/data/2.5/weather?q=Cairo&appid=2489407ff7450e7dabc0a7e382c75605",
+        {
+          cancelToken: new axios.CancelToken((c) => {
+            cancelAxios = c;
+          }),
+        },
+      )
+      .then((response) => {
+        const responseTemp = Math.round(response.data.main.temp - 273.15);
+        setTemp({
+          number: responseTemp,
+          description: response.data.weather[0].description,
+          icon: response.data.weather[0].icon,
+          min: response.data.main.temp_min,
+          max: response.data.main.temp_max,
+          humidity: response.data.main.humidity,
+          wind: response.data.wind.speed,
+          city: response.data.name,
+          icon: response.data.weather[0].icon,
+        });
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+
+    return () => {
+      console.log("cancelAxios");
+      cancelAxios();
+    };
+  }, []);
+
   return (
     <div className="App">
       <ThemeProvider theme={theme}>
@@ -48,11 +101,14 @@ function App() {
                   }}
                   dir="rtl"
                 >
-                  <Typography variant="h2" style={{ marginRight: "20px" , fontWeight: "600" }}>
-                    الرياض
+                  <Typography
+                    variant="h2"
+                    style={{ marginRight: "20px", fontWeight: "600" }}
+                  >
+                    القاهرة
                   </Typography>
                   <Typography variant="h5" style={{ marginRight: "20px" }}>
-                    الاتثنين 27-4-2024
+                    {dateAndTime}
                   </Typography>
                 </div>
                 {/* City & Time End */}
@@ -72,13 +128,14 @@ function App() {
                     {/* temperature */}
                     <div>
                       <Typography variant="h1" style={{ textAlign: "right" }}>
-                        20°C
+                        {temp.number}°C
                       </Typography>
-                      {/* TODO : TEMP IMAGE */}
+                      {console.log(  temp.icon)}
+
                     </div>
                     {/*temperature end */}
 
-                    <Typography variant="h6">Broken Clouds</Typography>
+                    <Typography variant="h6">{temp.description}</Typography>
                     {/* MIN & MAX */}
 
                     <div
@@ -88,9 +145,9 @@ function App() {
                         justifyContent: "space-between",
                       }}
                     >
-                      <h5> الصغري : ٣٤</h5>
+                      <h5> الصغري : {Math.round(temp.min - 273.15)} </h5>
                       <h5 style={{ margin: "0 5px" }}> | </h5>
-                      <h5> الكبري : ٣٤</h5>
+                      <h5> الكبري : {Math.round(temp.max - 273.15)} </h5>
                     </div>
                   </div>
                   {/* Degree and Description End */}
@@ -103,12 +160,19 @@ function App() {
             {/* ----- Card End ----- */}
 
             {/* Translation Container */}
-            <div style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "end" , marginTop: "20px" }} dir="rtl">
-                <Button style={{ color: "white" }}>English</Button>
+            <div
+              style={{
+                width: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "end",
+                marginTop: "20px",
+              }}
+              dir="rtl"
+            >
+              <Button style={{ color: "white" }}>English</Button>
             </div>
-
           </div>
-
         </Container>
       </ThemeProvider>
     </div>
