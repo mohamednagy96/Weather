@@ -104,7 +104,7 @@ function App() {
           >
             {/* Card */}
             <div
-              dir="rtl"
+              dir= {locale === 'ar' ? 'rtl' : 'ltr'}
               style={{
                 width: "100%",
                 backgroundColor: "rgb(28 52 91 / 36%)",
@@ -123,13 +123,13 @@ function App() {
                     alignItems: "end",
                     justifyContent: "start",
                   }}
-                  dir="rtl"
+                  dir={locale === 'ar' ? 'rtl' : 'ltr'}
                 >
                   <Typography
                     variant="h2"
                     style={{ marginRight: "20px", fontWeight: "600" }}
                   >
-                    القاهرة
+                    {t("Cairo")}
                   </Typography>
                   <Typography variant="h5" style={{ marginRight: "20px" }}>
                     {dateAndTime}

@@ -2,5 +2,15 @@
   "Welcome to React": "مرحبا بك في React",
   "Minimum": "الصغري",
   "Maximum": "الكبري",
-  "broken clouds": "غائم شديد"
+  "broken clouds": "غائم شديد",
+  "Cairo": "القاهرة",
+  "clear sky": "غير مغطى",
+  "few clouds": "قليل الغيوم",
+  "scattered clouds": "مبطط الغيوم",
+  "broken clouds": "غائم شديد",
+  "shower rain": "غيوم مبططة",
+  "rain": "غيوم مبططة",
+  "thunderstorm": "غيوم مبططة",
+  "snow": "غيوم مبططة",
+  "mist": "غيوم مبططة"
 }
