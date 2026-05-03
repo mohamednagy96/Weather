@@ -7,9 +7,11 @@ import Button from "@mui/material/Button";
 import axios from "axios";
 import moment from "moment";
 import { useEffect, useState } from "react";
+import { useTranslation } from 'react-i18next';
 // React
 import "moment/min/locales"; 
 moment.locale("ar");
+
 
 // Material UI Components
 const theme = createTheme({
@@ -18,6 +20,8 @@ const theme = createTheme({
   },
 });
 function App() {
+  const { t, i18n } = useTranslation();
+
   const [temp, setTemp] = useState({
     number: 0,
     description: "",
@@ -28,7 +32,25 @@ function App() {
   });
   let cancelAxios = null;
 
+  const [locale, setLocale] = useState('ar');
   const [dateAndTime, setDateAndTime] = useState("");
+
+  const handleLanguageClick = () => {
+    if (locale === 'ar') {
+      setLocale('en');
+      i18n.changeLanguage('en');
+      moment.locale('en');
+    } else {
+      setLocale('ar');
+      i18n.changeLanguage('ar');
+      moment.locale('ar');
+    }
+    setDateAndTime( moment().format("dddd, MMMM D, YYYY, h:mm:ss a"));
+  };
+
+  useEffect(() => {
+    i18n.changeLanguage('ar');
+  }, []);
 
   useEffect(() => {
     setDateAndTime( moment().format("dddd, MMMM D, YYYY, h:mm:ss a"));
@@ -66,7 +88,9 @@ function App() {
   }, []);
 
   return (
+    
     <div className="App">
+      <h1>{t("Welcome to React")}</h1>
       <ThemeProvider theme={theme}>
         <Container maxWidth="sm">
           <div
@@ -135,7 +159,7 @@ function App() {
                     </div>
                     {/*temperature end */}
 
-                    <Typography variant="h6">{temp.description}</Typography>
+                    <Typography variant="h6">{t(temp.description)}</Typography>
                     {/* MIN & MAX */}
 
                     <div
@@ -145,9 +169,9 @@ function App() {
                         justifyContent: "space-between",
                       }}
                     >
-                      <h5> الصغري : {Math.round(temp.min - 273.15)} </h5>
+                      <h5> {t("Minimum")} : {Math.round(temp.min - 273.15)} </h5>
                       <h5 style={{ margin: "0 5px" }}> | </h5>
-                      <h5> الكبري : {Math.round(temp.max - 273.15)} </h5>
+                      <h5> {t("Maximum")} : {Math.round(temp.max - 273.15)} </h5>
                     </div>
                   </div>
                   {/* Degree and Description End */}
@@ -170,7 +194,7 @@ function App() {
               }}
               dir="rtl"
             >
-              <Button style={{ color: "white" }}>English</Button>
+              <Button style={{ color: "white" }} onClick={() => handleLanguageClick()}>{locale === 'en' ? 'Arabic' : 'الانجليزية'}</Button>
             </div>
           </div>
         </Container>
