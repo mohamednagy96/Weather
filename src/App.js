@@ -91,7 +91,6 @@ function App() {
   return (
     
     <div className="App">
-      <h1>{t("Welcome to React")}</h1>
       <ThemeProvider theme={theme}>
         <Container maxWidth="sm">
           <div
