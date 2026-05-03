@@ -33,8 +33,9 @@ function App() {
   let cancelAxios = null;
 
   const [locale, setLocale] = useState('ar');
-  const [dateAndTime, setDateAndTime] = useState("");
 
+  const [dateAndTime, setDateAndTime] = useState("");
+  const direction = locale === 'ar' ? 'rtl' : 'ltr';
   const handleLanguageClick = () => {
     if (locale === 'ar') {
       setLocale('en');
@@ -104,7 +105,7 @@ function App() {
           >
             {/* Card */}
             <div
-              dir= {locale === 'ar' ? 'rtl' : 'ltr'}
+              dir= {direction}
               style={{
                 width: "100%",
                 backgroundColor: "rgb(28 52 91 / 36%)",
@@ -123,7 +124,7 @@ function App() {
                     alignItems: "end",
                     justifyContent: "start",
                   }}
-                  dir={locale === 'ar' ? 'rtl' : 'ltr'}
+                  dir={direction}
                 >
                   <Typography
                     variant="h2"
